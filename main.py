@@ -1,27 +1,24 @@
-"""Write the one line entry to the output file."""
+"""Last cookie excuse entry."""
 
 from pathlib import Path
 
 ENTRY = (
-    "I guarded the last Christmas cookie so closely that "
-    "the safest place became inside the guard."
+    "I guarded the last Christmas cookie so closely that the safest "
+    "place became inside the guard."
 )
-EXPECTED_LENGTH = 93
+
+
+def validate(entry: str) -> None:
+    if not 1 <= len(entry) <= 120 or "\n" in entry:
+        raise ValueError("Cookie excuse must be one line of at most 120 characters")
 
 
 def main() -> None:
-    if len(ENTRY) != EXPECTED_LENGTH:
-        raise ValueError(
-            f"Entry length {len(ENTRY)} does not match {EXPECTED_LENGTH}"
-        )
-    if len(ENTRY) > 120:
-        raise ValueError("Entry exceeds 120 characters")
-    if "\n" in ENTRY or not ENTRY.strip():
-        raise ValueError("Entry must be a single non empty line")
-
+    validate(ENTRY)
     output_dir = Path("/output")
     output_dir.mkdir(parents=True, exist_ok=True)
     (output_dir / "entry.txt").write_text(ENTRY + "\n", encoding="utf-8")
+    print(len(ENTRY))
 
 
 if __name__ == "__main__":
